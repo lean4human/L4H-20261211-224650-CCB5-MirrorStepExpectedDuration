@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224650-CCB5-MirrorStepExpectedDuration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a formula in terms of $N,x,q_1,q_2,p$ for the expected number of steps $g(x)=\\mathbb{E}_x[\\tau]$, where $\\tau$ is the first time the walk reaches $0$ or $N$. Its endpoint values are $g(0)=g(N)=0$, and for every $1\\le i\\le N-1$ the first-step recurrence is\n$$\ng(i)=1+q_1g(i-1)+q_2g(i+1)+pg(N-i).\n$$\n\nThe Lean target asks for a determinantal formula. With $i,j\\in\\{1,\\ldots,N-1\\}$, define the interior transition matrix by\n$$\nQ_{ij}=q_1\\mathbf{1}_{\\{j=i-1\\}}+q_2\\mathbf{1}_{\\{j=i+1\\}}+p\\mathbf{1}_{\\{j=N-i\\}}.\n$$\nHere $\\mathbf{1}_{\\{\\cdot\\}}$ denotes an indicator. Set $A=I-Q$, and let $A^{(x)}$ be obtained from $A$ by replacing column $x$ with ones. Prove that $\\det A\\ne 0$ and that\n$$\n\\mathbb{E}_x[\\tau]=\\sum_{n=0}^{\\infty}\\ \\sum_{j=1}^{N-1}(Q^n)_{xj}\n=\\frac{\\det A^{(x)}}{\\det A}.\n$$\nThe inner sum is the probability that the walk started at $x$ is still in the interior after $n$ steps.",
+          "title": "Expected absorption time for the mirror-step gambler’s ruin with general probabilities",
+          "value": "Determines the finite-interval mean absorption time for every starting point and every allowed choice of left, right, and mirror probabilities, including when one of the neighboring moves has zero probability."
+        },
+        "zh": {
+          "statement": "用 $N,x,q_1,q_2,p$ 给出期望步数 $g(x)=\\mathbb{E}_x[\\tau]$ 的公式，其中 $\\tau$ 是游走首次到达 $0$ 或 $N$ 的时刻。两个端点的值为 $g(0)=g(N)=0$，且对每个 $1\\le i\\le N-1$，按第一步分解得到递推式\n$$\ng(i)=1+q_1g(i-1)+q_2g(i+1)+pg(N-i).\n$$\n\nLean 目标要求证明一个行列式公式。对 $i,j\\in\\{1,\\ldots,N-1\\}$，定义内部状态的转移矩阵\n$$\nQ_{ij}=q_1\\mathbf{1}_{\\{j=i-1\\}}+q_2\\mathbf{1}_{\\{j=i+1\\}}+p\\mathbf{1}_{\\{j=N-i\\}}.\n$$\n这里 $\\mathbf{1}_{\\{\\cdot\\}}$ 表示示性函数。令 $A=I-Q$，并令 $A^{(x)}$ 为将 $A$ 的第 $x$ 列替换为全一列所得的矩阵。证明 $\\det A\\ne 0$，并证明\n$$\n\\mathbb{E}_x[\\tau]=\\sum_{n=0}^{\\infty}\\ \\sum_{j=1}^{N-1}(Q^n)_{xj}\n=\\frac{\\det A^{(x)}}{\\det A}.\n$$\n内层和等于从 $x$ 出发的游走在第 $n$ 步后仍处于内部的概率。",
+          "title": "一般转移概率下镜像步赌徒破产的期望吸收时长",
+          "value": "确定有限区间上每个起点、每组允许的左移、右移和镜像转移概率所对应的期望吸收时长，包括某个相邻步的概率为零的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lucy Martinez"
+        ],
+        "locator": "Opening paragraph of Section Five on page sixteen of the first arXiv version, the expected-duration part of the question about general transition probabilities. Section Four, subsection Two, on page fifteen defines the duration.",
+        "path": "README.md",
+        "prior_credit": "Lucy Martinez posed the general-probability question, proved the symmetric duration formula, and documented a procedure for computing durations in the appendix. The determinant ratio is the formula chosen for this formal target.",
+        "revision": "091225a1a58c7622e8fa54e7ccf8e111328e305a",
+        "sha256": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24"
+      },
+      "state": "preparing",
+      "target_digest": "19b2e9a6a773c8411e1234b8a321eb51fd6709dec7b96ab38f0901f4796dec18"
+    }
+  }
 }
