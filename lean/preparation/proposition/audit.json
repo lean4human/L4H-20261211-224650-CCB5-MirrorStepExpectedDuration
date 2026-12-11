@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest valid interval has one interior state. Either neighboring weight may be zero and the other is then positive.",
+      "clause": "domains-and-weights",
+      "conclusion": "The same domain governs both the determinant obligation and the expected-duration formula, with no further relation between the neighboring weights.",
+      "definitions": "A finite index runs from zero through the interval size minus two. Adding one gives the physical interior state.",
+      "dependencies": "The identification uses the definition of a finite index and the natural-number bound. All numerical hypotheses appear before the matrix definitions.",
+      "hypotheses": "The size is at least two. Both neighboring weights are nonnegative, the mirror probability is strictly between zero and one, and all three sum to one.",
+      "nonvacuity": "A size-two interval with equal one-third weights satisfies all the hypotheses and has a valid interior start.",
+      "quantifiers": "The size and all three real weights are universally quantified. A later universal finite index ranges over every interior start.",
+      "scope_and_credit": "The integer domains come from Martinez’s introduction and the transition restrictions from the opening paragraphs of Sections Four and Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move to either endpoint contributes no interior entry. Coincident destinations contribute both weights, and a midpoint reflection can remain at its source.",
+      "clause": "moves-and-stopping-rule",
+      "conclusion": "An entry gives the total one-step probability of reaching its indexed interior destination before absorption.",
+      "definitions": "The three tests pair the left move with the first weight, the right move with the second weight, and reflection with the mirror weight.",
+      "dependencies": "The physical state map makes natural subtraction agree with integer subtraction at every valid source, including sources next to an endpoint.",
+      "hypotheses": "All three weights are probabilities and the rows use the same global weights for every interior source.",
+      "nonvacuity": "At size two the state one reflects to itself and each adjacent move reaches an endpoint, so the single interior entry is the mirror weight.",
+      "quantifiers": "For every pair of interior states, the matrix sums all transitions from the source state that land at the destination state.",
+      "scope_and_credit": "The transitions and stopping rule are Martinez’s Section Four model. The interior matrix is the encoding chosen for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left move out of state one and the right move out of the last interior state have zero remaining duration after that step.",
+      "clause": "duration-recurrence",
+      "conclusion": "The equation has a unit term for the current step. With the endpoint contribution zero, it is the interior linear system represented by the matrix and ones column.",
+      "definitions": "The duration counts steps through first absorption. Its interior equations use the identity minus the interior kernel and a right-hand side of ones.",
+      "dependencies": "The correspondence uses the interior restriction of the first-step relation. The Lean obligations use the survival sum and determinant formula for that duration.",
+      "hypotheses": "Conditioning on the first move uses the three probabilities from the model. The stopped process has zero remaining duration at either endpoint.",
+      "nonvacuity": "For size two the first step either absorbs or returns to the only interior state, so the unit term and mirror return both appear.",
+      "quantifiers": "The first-step equation describes every interior state, and the duration is defined separately at both endpoints.",
+      "scope_and_credit": "Martinez’s Equation Twenty-Two gives the same recurrence and zero boundaries with equal neighboring weights. Section Five asks for general weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A destination outside the interior has no column. Reflections stay in range, including the reflection that lands on the midpoint itself.",
+      "clause": "interior-matrix",
+      "conclusion": "The three separate conditionals reproduce the indicator sum entry by entry and preserve the source-to-destination ordering used in matrix powers.",
+      "definitions": "Each indicator contributes its weight on equality of destination and zero otherwise. The matrix row is the source and the column is the destination.",
+      "dependencies": "The only indexing change is the addition of one to a finite index. This keeps the neighboring and reflected destinations aligned with the physical walk.",
+      "hypotheses": "All entries use the three probabilities under the shared real-weight assumptions. The interval bound ensures an interior indexing type.",
+      "nonvacuity": "In a size-three interval the reflection from state one coincides with its right move, and the matrix adds the two corresponding weights.",
+      "quantifiers": "The index type is finite on both matrix axes and its state map exhausts exactly the physical interior states.",
+      "scope_and_credit": "The matrix notation is part of the formalization. Its entries are fixed by Martinez’s general mirror-step model in Sections Four and Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim applies to the single-column matrix at size two and to the degenerate neighboring-weight cases throughout the same domain.",
+      "clause": "nonzero-determinant-and-column",
+      "conclusion": "Lean places determinant nonvanishing in the first conjunct. The replacement varies the column index and leaves each other matrix entry as defined.",
+      "definitions": "The matrix subtracts the interior transition matrix from the identity. For the replacement matrix every entry in the start column is one.",
+      "dependencies": "The matrix uses the interior kernel and the replacement column uses the unit step cost from the duration recurrence.",
+      "hypotheses": "The nonzero determinant is required under the probability assumptions themselves, including the cases with one zero neighboring weight.",
+      "nonvacuity": "At size two the original matrix has the single entry one minus the mirror probability, which is positive by the strict upper bound.",
+      "quantifiers": "For each size and admissible weight triple, the original determinant must be nonzero. Column replacement then ranges over every interior start.",
+      "scope_and_credit": "Determinant nonvanishing and column replacement support the selected formula. Martinez’s open question does not prescribe a specific form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth power is the identity, so an interior start contributes survival probability one at time zero. Endpoint starts have duration zero in the manuscript.",
+      "clause": "survival-sum-and-ratio",
+      "conclusion": "HasSum asserts convergence to the stated quotient, with the replaced matrix in the numerator and the original matrix in the denominator.",
+      "definitions": "A row sum of the nth power is the probability of staying in the interior after n steps. The first exit determines the corresponding integer-valued absorption time.",
+      "dependencies": "The survival interpretation uses the stopped walk, multiplication of the interior kernel, and the tail-sum identity for a nonnegative integer-valued time.",
+      "hypotheses": "The formula is required for the same admissible interval and weights as determinant nonvanishing. Convergence is asserted by HasSum.",
+      "nonvacuity": "For the one-state interior the row sums are successive powers of the mirror probability, which is strictly between zero and one.",
+      "quantifiers": "For every interior start the outer series ranges over all natural times, and the inner sum ranges over all interior destinations.",
+      "scope_and_credit": "The finite-interval mean is Martinez’s original subquestion. The survival-series expression and determinant formula are the chosen formal statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4c787cf0fc1e0110983a7427cd0154fc4a05c527b6d676ec83b9b17379e1bfd",
+  "repository": "lean4human/L4H-20261211-224650-CCB5-MirrorStepExpectedDuration",
+  "reviewer_operation": "site-review-ydtXi8X_eo4HyJQnAiXquiAwD05wk6zzwranw2ZsaD4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the finite interval, the two absorbing endpoints, every permitted starting state and the three transition probabilities from Sections Four and Five. The expected-time definition and boundary values agree with Section Four, subsection Two, and the three general weights are applied to its first-step recursion. The survival series represents the requested mean and the determinant quotient supplies a formula in the stated parameters. The two proof obligations assert denominator nonvanishing and convergence to that quotient. The general winning-probability formula is the other question in the same paragraph. Conjecture Five dot One and the fixed Trureturing result address the specialized winning-probability limit. Theorem Four dot Five and the appendix are cited for the symmetric duration formula and computational context.",
+  "source_digest": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24",
+  "target_id": "proposition"
+}
