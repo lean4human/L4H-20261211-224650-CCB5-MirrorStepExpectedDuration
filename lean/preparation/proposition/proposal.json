@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be an integer with $N\\ge 2$, and let the starting state $x$ be an integer with $1\\le x\\le N-1$. The real probabilities satisfy $q_1,q_2\\ge 0$, $0<p<1$, and $q_1+q_2+p=1$.",
+      "id": "domains-and-weights",
+      "lean_fragment": "  ∀ (N : ℕ) (q₁ q₂ p : ℝ),\n    2 ≤ N → 0 ≤ q₁ → 0 ≤ q₂ → 0 < p → p < 1 → q₁ + q₂ + p = 1 →\n    let state : Fin (N - 1) → ℕ := fun i => i.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each interior state $i$, the walk moves to $i-1$, $i+1$, or $N-i$ with probabilities $q_1$, $q_2$, and $p$, respectively. Probabilities add when destinations coincide. The walk stops on first reaching either endpoint.",
+      "id": "moves-and-stopping-rule",
+      "lean_fragment": "    let Q : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun i j =>\n      (if state j = state i - 1 then q₁ else 0) +\n        (if state j = state i + 1 then q₂ else 0) +\n        (if state j = N - state i then p else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its endpoint values are $g(0)=g(N)=0$, and for every $1\\le i\\le N-1$ the first-step recurrence is\n$$\ng(i)=1+q_1g(i-1)+q_2g(i+1)+pg(N-i).",
+      "id": "duration-recurrence",
+      "lean_fragment": "    let A : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun i j =>\n      (if i = j then 1 else 0) - Q i j\n    Matrix.det A ≠ 0 ∧\n      ∀ i : Fin (N - 1),\n        let replaced : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun j k =>\n          if k = i then 1 else A j k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $i,j\\in\\{1,\\ldots,N-1\\}$, define the interior transition matrix by\n$$\nQ_{ij}=q_1\\mathbf{1}_{\\{j=i-1\\}}+q_2\\mathbf{1}_{\\{j=i+1\\}}+p\\mathbf{1}_{\\{j=N-i\\}}.\n$$\nHere $\\mathbf{1}_{\\{\\cdot\\}}$ denotes an indicator.",
+      "id": "interior-matrix",
+      "lean_fragment": "    let state : Fin (N - 1) → ℕ := fun i => i.val + 1\n    let Q : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun i j =>\n      (if state j = state i - 1 then q₁ else 0) +\n        (if state j = state i + 1 then q₂ else 0) +\n        (if state j = N - state i then p else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A=I-Q$, and let $A^{(x)}$ be obtained from $A$ by replacing column $x$ with ones. Prove that $\\det A\\ne 0$ and that",
+      "id": "nonzero-determinant-and-column",
+      "lean_fragment": "    let A : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun i j =>\n      (if i = j then 1 else 0) - Q i j\n    Matrix.det A ≠ 0 ∧\n      ∀ i : Fin (N - 1),\n        let replaced : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun j k =>\n          if k = i then 1 else A j k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\det A\\ne 0$ and that\n$$\n\\mathbb{E}_x[\\tau]=\\sum_{n=0}^{\\infty}\\ \\sum_{j=1}^{N-1}(Q^n)_{xj}\n=\\frac{\\det A^{(x)}}{\\det A}.\n$$\nThe inner sum is the probability that the walk started at $x$ is still in the interior after $n$ steps.",
+      "id": "survival-sum-and-ratio",
+      "lean_fragment": "    Matrix.det A ≠ 0 ∧\n      ∀ i : Fin (N - 1),\n        let replaced : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun j k =>\n          if k = i then 1 else A j k\n        HasSum (fun n : ℕ => Finset.sum Finset.univ (fun j : Fin (N - 1) => (Q ^ n) i j))\n          (Matrix.det replaced / Matrix.det A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-091225a1a58c7622e8fa54e7ccf8e111328e305a",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a determinant formula for the expected duration for every interior start. It asks for the original determinant to be nonzero and the sum of survival probabilities to converge to the stated quotient.",
+      "credit": "Lucy Martinez asked for the general-probability duration formula, proved the equal-neighboring-probability case, and documented a computational procedure. The determinant expression is the choice made for this formal target.",
+      "motivation": "The expected duration measures how long the mirror-step walk runs before either absorbing endpoint is reached, including when one neighboring move is unavailable.",
+      "statement": "Give a formula in terms of $N,x,q_1,q_2,p$ for the expected number of steps $g(x)=\\mathbb{E}_x[\\tau]$, where $\\tau$ is the first time the walk reaches $0$ or $N$. Its endpoint values are $g(0)=g(N)=0$, and for every $1\\le i\\le N-1$ the first-step recurrence is\n$$\ng(i)=1+q_1g(i-1)+q_2g(i+1)+pg(N-i).\n$$\n\nThe Lean target asks for a determinantal formula. With $i,j\\in\\{1,\\ldots,N-1\\}$, define the interior transition matrix by\n$$\nQ_{ij}=q_1\\mathbf{1}_{\\{j=i-1\\}}+q_2\\mathbf{1}_{\\{j=i+1\\}}+p\\mathbf{1}_{\\{j=N-i\\}}.\n$$\nHere $\\mathbf{1}_{\\{\\cdot\\}}$ denotes an indicator. Set $A=I-Q$, and let $A^{(x)}$ be obtained from $A$ by replacing column $x$ with ones. Prove that $\\det A\\ne 0$ and that\n$$\n\\mathbb{E}_x[\\tau]=\\sum_{n=0}^{\\infty}\\ \\sum_{j=1}^{N-1}(Q^n)_{xj}\n=\\frac{\\det A^{(x)}}{\\det A}.\n$$\nThe inner sum is the probability that the walk started at $x$ is still in the interior after $n$ steps.",
+      "title": "Expected absorption time for the mirror-step gambler’s ruin with general probabilities"
+    },
+    "zh": {
+      "contribution": "本形式命题为每个内部起点指定期望时长的行列式公式，要求原矩阵的行列式非零，并要求生存概率之和收敛到所给的行列式比值。",
+      "credit": "露西·马丁内斯提出一般转移概率下的时长公式问题，证明了左右步等概率情形，并在附录说明计算过程。行列式表达式由本次形式化选定。",
+      "motivation": "期望时长衡量镜像步游走在首次到达任一吸收端点前经历的平均步数，并涵盖一个相邻方向无法移动的情况。",
+      "statement": "用 $N,x,q_1,q_2,p$ 给出期望步数 $g(x)=\\mathbb{E}_x[\\tau]$ 的公式，其中 $\\tau$ 是游走首次到达 $0$ 或 $N$ 的时刻。两个端点的值为 $g(0)=g(N)=0$，且对每个 $1\\le i\\le N-1$，按第一步分解得到递推式\n$$\ng(i)=1+q_1g(i-1)+q_2g(i+1)+pg(N-i).\n$$\n\nLean 目标要求证明一个行列式公式。对 $i,j\\in\\{1,\\ldots,N-1\\}$，定义内部状态的转移矩阵\n$$\nQ_{ij}=q_1\\mathbf{1}_{\\{j=i-1\\}}+q_2\\mathbf{1}_{\\{j=i+1\\}}+p\\mathbf{1}_{\\{j=N-i\\}}.\n$$\n这里 $\\mathbf{1}_{\\{\\cdot\\}}$ 表示示性函数。令 $A=I-Q$，并令 $A^{(x)}$ 为将 $A$ 的第 $x$ 列替换为全一列所得的矩阵。证明 $\\det A\\ne 0$，并证明\n$$\n\\mathbb{E}_x[\\tau]=\\sum_{n=0}^{\\infty}\\ \\sum_{j=1}^{N-1}(Q^n)_{xj}\n=\\frac{\\det A^{(x)}}{\\det A}.\n$$\n内层和等于从 $x$ 出发的游走在第 $n$ 步后仍处于内部的概率。",
+      "title": "一般转移概率下镜像步赌徒破产的期望吸收时长"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224650-CCB5-MirrorStepExpectedDuration",
+  "review_scope": {
+    "boundary_cases": "Both endpoints have zero remaining time and are excluded from the interior kernel. The one-interior-state interval, coincident destinations, and one vanishing neighboring weight are permitted.",
+    "correspondence": {
+      "conclusion": "For every allowed interval and weight triple, the identity minus the interior transition matrix has nonzero determinant. For every interior start, the survival series converges to the quotient obtained by replacing its column with ones.",
+      "correspondence": "Equation Twenty-Two explains the unit step cost and the zero endpoint values. The stopped process gives the survival series through interior matrix powers, and the chosen quotient expresses its mean directly from the model parameters.",
+      "definitions": "The physical state is one more than its finite index. An interior matrix entry adds the probabilities of the left, right, and mirror destinations that match its column.",
+      "hypotheses": "An interval admits an interior start once the size is at least two. Both adjacent weights are nonnegative, the mirror weight lies strictly between zero and one, and the three weights have total one.",
+      "reviewer": "site-review-ydtXi8X_eo4HyJQnAiXquiAwD05wk6zzwranw2ZsaD4",
+      "scope": "The frozen statement addresses the finite-interval mean asked for in the first paragraph of Section Five. The equal-neighboring-probability formula is a special case, and the separate winning-probability limit concerns Conjecture Five dot One.",
+      "source_statement": "The opening paragraph of Section Five asks for separate winning probability and expected-duration formulas for general transition probabilities. This target registers the expected-duration question."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for finite matrices, real determinants and series convergence. The stochastic interpretation is explained by the transition model and the survival meaning of the row sums.",
+    "domains": "The interval size is natural, probabilities are real, and the universal start index covers all physical interior integers through the shift by one.",
+    "nonvacuity": "For example, the size-two interval with equal one-third weights has an interior start and satisfies each hypothesis. An adjacent weight may also vanish while the other remains positive.",
+    "preparer": "site-publication-091225a1a58c7622e8fa54e7ccf8e111328e305a",
+    "reviewer": "site-review-ydtXi8X_eo4HyJQnAiXquiAwD05wk6zzwranw2ZsaD4",
+    "source_sha256": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24",
+    "target_digest": "19b2e9a6a773c8411e1234b8a321eb51fd6709dec7b96ab38f0901f4796dec18"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lucy Martinez"
+    ],
+    "locator": "Opening paragraph of Section Five on page sixteen of the first arXiv version, the expected-duration part of the question about general transition probabilities. Section Four, subsection Two, on page fifteen defines the duration.",
+    "path": "README.md",
+    "prior_credit": "Lucy Martinez posed the general-probability question, proved the symmetric duration formula, and documented a procedure for computing durations in the appendix. The determinant ratio is the formula chosen for this formal target.",
+    "revision": "091225a1a58c7622e8fa54e7ccf8e111328e305a",
+    "sha256": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24"
+  },
+  "source_digest": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24",
+  "sources": {
+    "README.md": {
+      "sha256": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (q₁ q₂ p : ℝ),\n    2 ≤ N → 0 ≤ q₁ → 0 ≤ q₂ → 0 < p → p < 1 → q₁ + q₂ + p = 1 →\n    let state : Fin (N - 1) → ℕ := fun i => i.val + 1\n    let Q : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun i j =>\n      (if state j = state i - 1 then q₁ else 0) +\n        (if state j = state i + 1 then q₂ else 0) +\n        (if state j = N - state i then p else 0)\n    let A : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun i j =>\n      (if i = j then 1 else 0) - Q i j\n    Matrix.det A ≠ 0 ∧\n      ∀ i : Fin (N - 1),\n        let replaced : Matrix (Fin (N - 1)) (Fin (N - 1)) ℝ := fun j k =>\n          if k = i then 1 else A j k\n        HasSum (fun n : ℕ => Finset.sum Finset.univ (fun j : Fin (N - 1) => (Q ^ n) i j))\n          (Matrix.det replaced / Matrix.det A)\n",
+    "state": "preparing",
+    "target_digest": "19b2e9a6a773c8411e1234b8a321eb51fd6709dec7b96ab38f0901f4796dec18"
+  },
+  "target_id": "proposition"
+}

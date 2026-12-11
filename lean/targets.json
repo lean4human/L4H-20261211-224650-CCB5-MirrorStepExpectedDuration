@@ -24,6 +24,30 @@
           "value": "确定有限区间上每个起点、每组允许的左移、右移和镜像转移概率所对应的期望吸收时长，包括某个相邻步的概率为零的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints have zero remaining time and are excluded from the interior kernel. The one-interior-state interval, coincident destinations, and one vanishing neighboring weight are permitted.",
+        "correspondence": {
+          "conclusion": "For every allowed interval and weight triple, the identity minus the interior transition matrix has nonzero determinant. For every interior start, the survival series converges to the quotient obtained by replacing its column with ones.",
+          "correspondence": "Equation Twenty-Two explains the unit step cost and the zero endpoint values. The stopped process gives the survival series through interior matrix powers, and the chosen quotient expresses its mean directly from the model parameters.",
+          "definitions": "The physical state is one more than its finite index. An interior matrix entry adds the probabilities of the left, right, and mirror destinations that match its column.",
+          "hypotheses": "An interval admits an interior start once the size is at least two. Both adjacent weights are nonnegative, the mirror weight lies strictly between zero and one, and the three weights have total one.",
+          "reviewer": "site-review-ydtXi8X_eo4HyJQnAiXquiAwD05wk6zzwranw2ZsaD4",
+          "scope": "The frozen statement addresses the finite-interval mean asked for in the first paragraph of Section Five. The equal-neighboring-probability formula is a special case, and the separate winning-probability limit concerns Conjecture Five dot One.",
+          "source_statement": "The opening paragraph of Section Five asks for separate winning probability and expected-duration formulas for general transition probabilities. This target registers the expected-duration question."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for finite matrices, real determinants and series convergence. The stochastic interpretation is explained by the transition model and the survival meaning of the row sums.",
+        "domains": "The interval size is natural, probabilities are real, and the universal start index covers all physical interior integers through the shift by one.",
+        "evidence": {
+          "audit_sha256": "b3f9a7ed52909e70235e5b259069bcf060248172ac6c2c0c9f0b13bfdf42daac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4c787cf0fc1e0110983a7427cd0154fc4a05c527b6d676ec83b9b17379e1bfd"
+        },
+        "nonvacuity": "For example, the size-two interval with equal one-third weights has an interior start and satisfies each hypothesis. An adjacent weight may also vanish while the other remains positive.",
+        "preparer": "site-publication-091225a1a58c7622e8fa54e7ccf8e111328e305a",
+        "reviewer": "site-review-ydtXi8X_eo4HyJQnAiXquiAwD05wk6zzwranw2ZsaD4",
+        "source_sha256": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24",
+        "target_digest": "19b2e9a6a773c8411e1234b8a321eb51fd6709dec7b96ab38f0901f4796dec18"
+      },
       "source": {
         "authors": [
           "Lucy Martinez"
@@ -34,7 +58,7 @@
         "revision": "091225a1a58c7622e8fa54e7ccf8e111328e305a",
         "sha256": "f4cc50ddf006f8453cdef4dd9478e775d717d611c3412ab48abcdbd513c12c24"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "19b2e9a6a773c8411e1234b8a321eb51fd6709dec7b96ab38f0901f4796dec18"
     }
   }
